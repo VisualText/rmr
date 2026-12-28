@@ -250,6 +250,7 @@ An entity is what is talked about: a thing, a person, a time, a group.
 | `determiner` | meaning | the English label of a determiner that says more than `definite`: `this`, `that`, `my` |
 | `quantifier` | meaning | the English label: `many`, `each`, `several` |
 | `quantity` | meaning | the number counted, in figures |
+| `time` | meaning | on a `date`: what the time says. See [Times](#times) |
 | `number` | meaning | `singular`, `plural` |
 | `person` | meaning | 1, 2, 3 |
 | `person_options` | meaning | the persons it could be, where the text does not decide |
@@ -276,6 +277,35 @@ An entity is what is talked about: a thing, a person, a time, a group.
 | `source.quantity` | the number as it was read, where that was in words |
 | `source.gender` | the grammatical gender of the noun |
 | `source.quantifier`, `source.conjunction` | the quantifier, and the conjunction of a group, as they were read |
+
+### Times
+
+"Last year" is not a word that can be looked up, and each language says it in
+its own way: *no ano passado*, *el año pasado*. An entity of type `date`
+therefore has an object `time` that says what the expression means:
+
+| Attribute | Value |
+|-----------|-------|
+| `frame` | how the time is placed: `last`, `next`, `this`, `that`, `every`, `all`, `ago`; `following`, counted from a time told of and not from now ("**the next** day"); or a day named from now: `yesterday`, `today`, `tomorrow`, `tonight` |
+| `unit` | the English label of the unit that is framed: `year`, `week`, `night`, `summer` |
+| `weekday` | 1 (Monday) to 7 (Sunday) |
+| `month`, `day`, `year` | in figures: the month 1 to 12, the day of the month, the year |
+| `part` | the part of the day: `morning`, `afternoon`, `evening`, `night` |
+
+| English | `time` | Beside it |
+|---------|--------|-----------|
+| last year | `frame=last, unit=year` | |
+| on Monday morning | `weekday=1, part=morning` | |
+| on Mondays | `frame=every, weekday=1` | |
+| August 30, 2022 | `month=8, day=30, year=2022` | |
+| three weeks ago | `frame=ago, unit=week` | `quantity=3` |
+| every two weeks | `frame=every, unit=week` | `quantity=2` |
+| many years ago | `frame=ago, unit=year` | `quantifier=many` |
+
+The units counted are the `quantity` or the `quantifier` of the entity. The
+preposition is on the relation, as for any other entity; a generator uses the
+one its language has for that time. Where an analyzer cannot take a time apart
+it leaves `time` out, and the `label` of the `concept` holds the words.
 
 ## Events
 
@@ -427,7 +457,8 @@ when it writes a language other than the sentence's `language`.
 - **Scope.** "Every girl did not sing" has two readings, and RMR does not say
   which.
 - **Modality** is an English label, not a scale of certainty or obligation.
-- **Time** is a tense. Events are not placed in order on a time line.
+- **A time line.** Events have a tense, and may have a [time](#times), but are
+  not placed in order.
 
 ## Open questions
 
