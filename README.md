@@ -37,5 +37,5 @@ that shows how an NLP++ analyzer writes and reads it.
 
 [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0). You may
 share and adapt the specification, also commercially, if you give credit to
-VisualText and say what you changed. Programs that read or write RMR need no
+Conceptual Systems and say what you changed. Programs that read or write RMR need no
 permission.

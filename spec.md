@@ -450,6 +450,6 @@ WordNet 3.0.
 
 ## License
 
-© 2026 VisualText. This document is licensed under
+© 2026 Conceptual Systems. This document is licensed under
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 (CC BY 4.0).
