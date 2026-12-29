@@ -345,12 +345,12 @@ An event is what happens or what holds.
 | `support_side` | `give` or `take`: which side of the event the subject is on |
 | `support_sided` | 1 where the noun has a verb for the other side too |
 | `complementizer` | the English label of the word that opened a clause used as a complement: `that`, `what` |
-| `relative_word` | the English label of the word that opened a relative clause: `who`, `which` |
+| `relative_word` | the English label of the word that opened a relative clause, where it was not plain "that": `who`, `which`, `where`, `whose`, `when` |
 | `object_marked` | 1 where the verb marks its object with a preposition: "listen **to**", *gostar **de*** |
 | `source.word` | the verb as it was read, by its lemma |
 | `source.object_mark`, `source.recipient_mark`, `source.complement_mark` | the preposition the verb took, where the analyzer kept it |
 | `source.recipient_clitic` | a pronoun that repeated the recipient (***le** dio el libro a Juan*) |
-| `source.modal`, `source.negator`, `source.complementizer`, `source.conjunction`, `source.connective`, `source.relative_label` | those words as they were read |
+| `source.modal`, `source.negator`, `source.complementizer`, `source.conjunction`, `source.connective`, `source.relative_label`, `source.relative_word` | those words as they were read: `relative_word` = *donde*, *cujo*, *el cual* |
 | `source.subjunctive` | 1 where the verb was in the subjunctive |
 | `source.periphrastic` | 1 where the future was said with an auxiliary |
 | `source.pronominal` | 1 where the verb is a word of its own with its pronoun (*quejarse*) |
@@ -680,6 +680,7 @@ when it writes a language other than the sentence's `language`.
 | `complement_governor` | on the event | removed: the `complement` is on the entity it belongs to |
 | `subjunctive` | a `mood` | `source.subjunctive` |
 | `aspect` | names only | each value defined; written only where it is marked |
+| `source.relative_word` | not there | the word that opened a relative clause, as it was read |
 | `label` | "an English word" | a list for the words of grammar; spaces, no underscores; `ili` decides |
 | Absent attribute | "not known or not applicable" | the same, and "unsaid" is told from "contradicted" when comparing |
 
