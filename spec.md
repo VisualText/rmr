@@ -278,6 +278,7 @@ An entity is what is talked about: a thing, a person, a time, a group.
 | `source.dropped_determiner` | an article English does not say there: *la* in *La Navidad* |
 | `source.quantity` | the number as it was read, where that was in words |
 | `source.gender` | the grammatical gender of the noun |
+| `source.number` | `plural` where the word is plural and the thing is one: *os Estados Unidos*. See [Number and person](#number-and-person). |
 | `source.quantifier`, `source.conjunction` | the quantifier, and the conjunction of a group, as they were read |
 
 ### Times
@@ -469,6 +470,8 @@ entity2: type=noun, number=singular, possessor=entity1
   except for 0: "**a** friend of mine".
 - Where the word does not decide whose (*su*: his, her, its, their, your), the
   entity has `person_options`, and no `label`, `person`, `number` or `gender`.
+- The possessive is on what it belongs to: in "my sister's friends" the
+  possessor of "sister" is `I`, and that of "friends" is "sister".
 - Where the language does not say whose (*Me duele la cabeza*, "My head
   hurts"), no `possessor` is written.
 
@@ -479,7 +482,9 @@ entity2: type=noun, number=singular, possessor=entity1
   too: left out, it would mean "not known".
 - `number` counts the things and not the endings of the word: "the scissors",
   "the United States" and *os Estados Unidos* are `singular`. So is what is not
-  counted, "music". With a `quantity` above one it is `plural`.
+  counted, "music". With a `quantity` above one it is `plural`. That such a
+  word takes a plural verb (*Los Estados Unidos **son***) is said by
+  `source.number`.
 - `person` is only for the personal pronouns: I, you, he, she, it, we, they. A
   noun, "this", "something" or "who" has none.
 
@@ -680,6 +685,7 @@ when it writes a language other than the sentence's `language`.
 | `complement_governor` | on the event | removed: the `complement` is on the entity it belongs to |
 | `subjunctive` | a `mood` | `source.subjunctive` |
 | `aspect` | names only | each value defined; written only where it is marked |
+| `source.number` | not there | the grammatical number, where it is not that of the thing |
 | `source.relative_word` | not there | the word that opened a relative clause, as it was read |
 | `label` | "an English word" | a list for the words of grammar; spaces, no underscores; `ili` decides |
 | Absent attribute | "not known or not applicable" | the same, and "unsaid" is told from "contradicted" when comparing |
