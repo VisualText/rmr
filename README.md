@@ -7,7 +7,7 @@ be written again from it: in the language it came from, or in another one.
 text --analyze--> RMR --generate--> text
 ```
 
-**[Read the specification](spec.md)**: version 0.1, a draft for review. Names
+**[Read the specification](spec.md)**: version 0.2, a draft for review. Names
 may still change.
 
 - **Two layers.** The meaning, and how it was said. Everything about how it was
